@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ตรวจสอบค่า pH สำหรับสัตว์น้ำ</title>
+    <style>
+        body {
+            font-family: "Sarabun", sans-serif;
+            background-color: #f0f8ff;
+            padding: 20px;
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 100px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>ตรวจสอบผลกระทบของค่า pH ต่อสัตว์น้ำ</h2>
+    
+    <p>กรอกค่า pH:</p>
+    <input type="number" step="0.1" id="phValue" placeholder="เช่น 7.5">
+    <button onclick="checkPH()">ตรวจสอบ</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkPH() {
+            const ph = parseFloat(document.getElementById("phValue").value);
+            let message = "";
+
+            if (isNaN(ph)) {
+                message = "กรุณากรอกค่าที่ถูกต้อง";
+            } else if (ph <= 4.0) {
+                message = "❗ pH ≤ 4.0: เป็นจุดอันตราย ทำให้ปลาตายได้";
+            } else if (ph > 4.0 && ph <= 6.0) {
+                message = "⚠ pH 4.0 - 6.0: ปลาบางชนิดอาจไม่ตาย แต่ผลผลิตต่ำ การเจริญเติบโตช้า และการสืบพันธุ์หยุดชะงัก";
+            } else if (ph >= 6.5 && ph <= 9.0) {
+                message = "✅ pH 6.5 - 9.0: ระดับที่เหมาะสมต่อการเพาะเลี้ยงสัตว์น้ำ";
+            } else if (ph > 9.0 && ph <= 11.0) {
+                message = "⚠ pH 9.0 - 11.0: ไม่เหมาะสมต่อการดำรงชีวิตของสัตว์น้ำหากอยู่นาน";
+            } else if (ph > 11.0) {
+                message = "❗ pH ≥ 11: เป็นพิษต่อปลา";
+            } else {
+                message = "⚠ ค่า pH อยู่ในช่วงที่ไม่แน่ชัด (อาจเป็น 6.1–6.4 หรือ 9.0 พอดี)";
+            }
+
+            document.getElementById("result").innerHTML = message;
+        }
+    </script>
+
+</body>
+</html>
